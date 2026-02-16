@@ -1,0 +1,82 @@
+# .gitignore
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.env
+.env
+*.sqlite3
+*.db
+*.log
+backend/.env
+backend/venv
+backend/.env.*
+backend/data/uploads/
+backend/data/uploads/*
+backend/data/qdrant/
+backend/data/qdrant/*
+backend/data/qdrant.db
+backend/data/qdrant.db-shm
+backend/data/qdrant.db-wal
+backend/data/qdrant.db-journal
+backend/data/qdrant.db-lock
+backend/data/qdrant.db-lock-shm
+backend/data/qdrant.db-lock-wal
+# VSCode
+.vscode/
+.history/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build outputs
+dist/
+build/
+*.egg-info/
+*.egg
+
+# Frontend
+frontend/dist/
+frontend/.env
+frontend/.env.*
+
+# Backend
+backend/.env
+backend/.env.*
+backend/data/uploads/
+backend/data/uploads/*
+
+# Misc
+*.swp
+*.swo
+
+# Test/coverage
+coverage/
+*.cover
+*.pyc
+*.pyo
+*.pyd
+.cache/
+pytest_cache/
+htmlcov/
+
+# IDE
+.idea/
+*.iml
+
+# Docker
+**/data/qdrant/
+**/data/qdrant/*
+
+# Ignore local files
+*.local
