@@ -16,15 +16,22 @@ import traceback
 load_dotenv()
 
 QDRANT_URL = os.getenv("QDRANT_URL")
+QDRANT_API_KEY = os.getenv("QDRANT_API_KEY")
 CODEBASE_COLLECTION = "codebase_collection"
 
+
+def _qdrant_kwargs():
+    kwargs = {"url": QDRANT_URL}
+    if QDRANT_API_KEY:
+        kwargs["api_key"] = QDRANT_API_KEY
+    return kwargs
 
 
 def _get_codebase_vector_store():
     return QdrantVectorStore.from_existing_collection(
         collection_name=CODEBASE_COLLECTION,
         embedding=OpenAIEmbeddings(model="text-embedding-3-small"),
-        url=QDRANT_URL,
+        **_qdrant_kwargs(),
     )
 
 
@@ -43,7 +50,7 @@ async def process_and_store_codebase(codebase_id: str):
             return
         embedding_model = OpenAIEmbeddings(model="text-embedding-3-small")
         try:
-            client = QdrantClient(url=QDRANT_URL)
+            client = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY)
             collections = [c.name for c in client.get_collections().collections]
             if CODEBASE_COLLECTION in collections:
                 vector_store = _get_codebase_vector_store()
@@ -53,8 +60,8 @@ async def process_and_store_codebase(codebase_id: str):
                 QdrantVectorStore.from_documents(
                     documents=chunks,
                     embedding=embedding_model,
-                    url=QDRANT_URL,
                     collection_name=CODEBASE_COLLECTION,
+                    **_qdrant_kwargs(),
                 )
                 print("Created codebase collection and stored chunks.")
         except Exception as e:
@@ -62,8 +69,8 @@ async def process_and_store_codebase(codebase_id: str):
             QdrantVectorStore.from_documents(
                 documents=chunks,
                 embedding=embedding_model,
-                url=QDRANT_URL,
                 collection_name=CODEBASE_COLLECTION,
+                **_qdrant_kwargs(),
             )
         print("Codebase stored in Qdrant successfully:", codebase_id)
     except Exception:
@@ -98,8 +105,8 @@ async def process_and_store(filename: str):
         QdrantVectorStore.from_documents(
             documents=chunks,
             embedding=embedding_model,
-            url=QDRANT_URL,
             collection_name="sample_collection",
+            **_qdrant_kwargs(),
         )
 
         print("Stored in Qdrant successfully")

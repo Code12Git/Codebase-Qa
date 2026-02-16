@@ -11,9 +11,11 @@ class HealthController:
         backend_status = {"status": "healthy"}
 
         qdrant_url = os.getenv("QDRANT_URL")
+        qdrant_api_key = os.getenv("QDRANT_API_KEY")
+        headers = {"api-key": qdrant_api_key} if qdrant_api_key else {}
         try:
-           async with httpx.AsyncClient(timeout=10, verify=False) as client:
-            res = await client.get(f"{qdrant_url}/collections")
+            async with httpx.AsyncClient(timeout=10, verify=False) as client:
+                res = await client.get(f"{qdrant_url}/collections", headers=headers)
 
             if res.status_code == 200 and res.json().get("status") == "ok":
                 qdrant_status = {"status": "healthy", "url": qdrant_url}

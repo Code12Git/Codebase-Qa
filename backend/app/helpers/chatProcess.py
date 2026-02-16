@@ -12,6 +12,7 @@ logger = logging.getLogger(__name__)
 
 openai_client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 QDRANT_URL = os.getenv("QDRANT_URL")
+QDRANT_API_KEY = os.getenv("QDRANT_API_KEY")
 CODEBASE_COLLECTION = "codebase_collection"
 SAMPLE_COLLECTION = "sample_collection"
 MAX_HISTORY = 10
@@ -19,12 +20,19 @@ MAX_HISTORY = 10
 _qa_history: deque = deque(maxlen=MAX_HISTORY)
 
 
+def _qdrant_kwargs():
+    kwargs = {"url": QDRANT_URL}
+    if QDRANT_API_KEY:
+        kwargs["api_key"] = QDRANT_API_KEY
+    return kwargs
+
+
 def get_vector_store(collection_name: str):
     embedding_model = OpenAIEmbeddings(model="text-embedding-3-small")
     return QdrantVectorStore.from_existing_collection(
         collection_name=collection_name,
         embedding=embedding_model,
-        url=QDRANT_URL,
+        **_qdrant_kwargs(),
     )
 
 
